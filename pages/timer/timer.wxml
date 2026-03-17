@@ -1,0 +1,33 @@
+<view class="timer-page">
+  <view class="card">
+    <view class="subject">{{subject}}</view>
+    <view class="desc">{{day}} · {{slot}}</view>
+
+    <view class="phase {{phase}}">{{phaseText}}</view>
+    <view class="time">{{displayTime}}</view>
+    <view class="tip">{{tip}}</view>
+
+    <view class="controls">
+      <button bindtap="toggleTimer" type="primary">{{running ? '暂停' : '开始'}}</button>
+      <button bindtap="resetTimer">重置</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="block-title">白噪音</view>
+    <switch checked="{{noiseEnabled}}" bindchange="toggleNoise" color="#69b8d8" />
+    <picker mode="selector" range="{{noiseOptions}}" range-key="name" value="{{noiseIndex}}" bindchange="changeNoise">
+      <view class="picker">当前：{{noiseOptions[noiseIndex].name}}</view>
+    </picker>
+  </view>
+
+  <view wx:if="{{phase === 'break'}}" class="card break-card">
+    <view class="block-title">休息互动区</view>
+    <view class="mini-tip">点点小绿芽，放松一下眼睛 👇</view>
+    <view class="plant" bindtap="waterPlant" style="transform: scale({{plantScale}})">🌱</view>
+    <view class="mini-tip">已浇水 {{waterCount}} 次</view>
+
+    <view class="quote">{{quote}}</view>
+    <button size="mini" bindtap="randomQuote">换一句鼓励</button>
+  </view>
+</view>
