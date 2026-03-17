@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="header">
+    <view>
+      <view class="title">番茄钟课程表</view>
+      <view class="subtitle">点击格子开始 45 分钟专注 + 10 分钟休息</view>
+    </view>
+    <button class="reset-btn" size="mini" bindtap="resetSchedule">恢复默认</button>
+  </view>
+
+  <view class="week-header">
+    <view class="time-col">节次</view>
+    <view wx:for="{{weekDays}}" wx:key="*this" class="day-col">{{item}}</view>
+  </view>
+
+  <view class="table">
+    <view wx:for="{{slots}}" wx:key="index" class="row">
+      <view class="time-col">{{item}}</view>
+      <view
+        wx:for="{{weekDays}}"
+        wx:for-item="day"
+        wx:key="day"
+        class="cell"
+        data-day="{{day}}"
+        data-slot="{{item}}"
+        bindtap="startFocus"
+        bindlongpress="openEditor"
+      >
+        <view class="watermark">{{defaultHints[day][item]}}</view>
+        <view class="content" wx:if="{{schedule[day] && schedule[day][item]}}">
+          <view class="subject">{{schedule[day][item].subject}}</view>
+          <view class="note">{{schedule[day][item].note}}</view>
+        </view>
+        <view wx:else class="placeholder">长按编辑</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showEditor}}" class="editor-mask" bindtap="closeEditor">
+    <view class="editor" catchtap="noop">
+      <view class="editor-title">编辑 {{editing.day}} {{editing.slot}}</view>
+      <input class="input" placeholder="课程 / 任务" maxlength="14" value="{{form.subject}}" bindinput="onSubjectInput" />
+      <textarea class="textarea" placeholder="备注（如：刷题第3套）" maxlength="40" value="{{form.note}}" bindinput="onNoteInput" />
+      <view class="editor-actions">
+        <button size="mini" bindtap="deleteCell">清空</button>
+        <button size="mini" bindtap="saveCell" type="primary">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

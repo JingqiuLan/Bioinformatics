@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/timer/timer"
+  ],
+  "window": {
+    "navigationBarTitleText": "番茄钟课程表",
+    "navigationBarBackgroundColor": "#f2fbff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7fcff"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
